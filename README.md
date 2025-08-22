@@ -1,24 +1,78 @@
-# Bundesliga Highlights React App
+# Teaserfly React - Bundesliga Thumbnail Generator
 
-A dynamic React + TypeScript application that displays Bundesliga highlight teasers with customizable styling and content.
+A React-based dynamic thumbnail generator for Bundesliga highlights with customizable text lines, team logos, and color schemes.
 
-## Usage
+## Quick Start
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Query Parameters
+Visit: `http://localhost:5173/`
 
-- `headline` - Main headline text
-- `team1` - External URL for first team logo (falls back to `/bull/` folder)
-- `team2` - External URL for second team logo (falls back to `/bull/` folder)  
-- `style` - Style variant: `variant1`, `variant2`, `variant3`, `variant4`
-- `hl1`, `hl2`, `hl3`, `hl4` - Highlight line visibility (true/false)
+## URL Parameters
 
-## Example URL
+### Text Content
+- `h` - First line text (headline)
+- `l2` - Second line text  
+- `l3` - Third line text
+- `l4` - Fourth line text
 
+### Team Logos
+- `t1` - First team logo (URL or filename from `/bull/` folder)
+- `t2` - Second team logo (URL or filename from `/bull/` folder)
+
+### Display Control
+- `show` - Which lines to display (combine numbers: `12`, `134`, `1234`)
+- `hi` - Which line to highlight with inverted colors (`1`, `2`, `3`, `4`)
+- `s` - Style variant (`v1`, `v2`, `v3`, `v4`)
+
+## Style Variants
+
+- `v1` - White text on red background
+- `v2` - Red text on white background  
+- `v3` - White text on green background
+- `v4` - Green text on white background
+
+## Example URLs
+
+Basic example:
 ```
-http://localhost:5173/#/?headline=Matchday+5&team1=https://example.com/logo1.svg&team2=https://example.com/logo2.svg&style=variant1&hl1=true&hl3=true
+http://localhost:5173/#/?h=Bundesliga+Highlight&show=1
 ```
+
+Full example:
+```
+http://localhost:5173/#/?h=Bayern+München&l2=vs+Borussia+Dortmund&l3=Highlights&l4=Matchday+5&t1=buli-logo_FCB.svg&t2=buli-logo_BVB.svg&s=v1&show=1234&hi=1
+```
+
+Multi-line display:
+```
+http://localhost:5173/#/?h=Der+Klassiker&l2=Bayern+vs+BVB&show=12&s=v2
+```
+
+## Available Team Logos
+
+All logos are in `/public/bull/` folder:
+- `buli-logo_FCB.svg` - Bayern München
+- `buli-logo_BVB.svg` - Borussia Dortmund
+- `buli-logo_B04.svg` - Bayer Leverkusen
+- `buli-logo_RBL.svg` - RB Leipzig
+- And 14 more team logos...
+
+## Technical Details
+
+- **Framework**: React 18 with TypeScript
+- **Build Tool**: Vite
+- **Routing**: HashRouter (static hosting compatible)
+- **Styling**: CSS with custom properties
+- **Performance**: Memoized components and hooks
+
+## Build & Deploy
+
+```bash
+npm run build
+```
+
+Output goes to `/dist` folder, ready for static hosting.

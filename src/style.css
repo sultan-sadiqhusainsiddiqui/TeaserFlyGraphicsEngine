@@ -1,14 +1,13 @@
-/* Performance optimization: preload font with optimal font-display */
 @font-face {
   font-family: 'GothamCondBold';
   src: url('/fonts/GothamCond-Bold.woff2') format('woff2');
   font-weight: bold;
   font-style: normal;
-  font-display: swap; /* Optimize font loading for better performance */
+  font-display: swap;
 }
 
 :root {
-  --color-primary: #DD0000; /* Bild Red */
+  --color-primary: #DD0000;
   --color-dark: #1d1d1b;
   --color-light: #ffffff;
   --BULI-White: #FFFFFF;
@@ -22,7 +21,7 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-}^
+}
 
 body {
   background: #eee;
@@ -35,7 +34,6 @@ body {
   gap: 16px;
 }
 
-/* ───────────── STANDARD LAYOUT ───────────── */
 .thumbnail.standard-layout {
   position: relative;
   width: 193px;
@@ -87,9 +85,8 @@ body {
   object-fit: contain;
   position: relative;
   z-index: 2;
-  /* Performance optimizations for image rendering */
-  will-change: transform; /* Hint to browser for GPU acceleration if needed */
-  image-rendering: -webkit-optimize-contrast; /* Optimize image rendering on WebKit */
+  will-change: transform;
+  image-rendering: -webkit-optimize-contrast;
 }
 
 .club-logo.second {
@@ -134,7 +131,6 @@ body {
 .HL-Color-3 .HL-Line.HL-Highlight { color: var(--BULI-Green); background-color: var(--BULI-White); }
 .HL-Color-4 .HL-Line.HL-Highlight { color: var(--BULI-White); background-color: var(--BULI-Green); }
 
-/* ───────────── SPECIAL LAYOUT ───────────── */
 .thumbnail.special-layout {
   position: relative;
   width: 193px;
