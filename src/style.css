@@ -1,0 +1,193 @@
+/* Performance optimization: preload font with optimal font-display */
+@font-face {
+  font-family: 'GothamCondBold';
+  src: url('/fonts/GothamCond-Bold.woff2') format('woff2');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap; /* Optimize font loading for better performance */
+}
+
+:root {
+  --color-primary: #DD0000; /* Bild Red */
+  --color-dark: #1d1d1b;
+  --color-light: #ffffff;
+  --BULI-White: #FFFFFF;
+  --BULI-Red: #DD0000;
+  --BULI-Green: #0B9D5E;
+  --spacing-unit: 1rem;
+  --border-radius: 0.5rem;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}^
+
+body {
+  background: #eee;
+  padding: 20px;
+  font-family: sans-serif;
+}
+
+.layout-wrapper {
+  display: flex;
+  gap: 16px;
+}
+
+/* ───────────── STANDARD LAYOUT ───────────── */
+.thumbnail.standard-layout {
+  position: relative;
+  width: 193px;
+  height: 344px;
+  overflow: hidden;
+}
+
+.thumbnail .background-img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  background-color: gray;
+}
+
+.standard-layout .header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 193px;
+  padding: 12px 12px 0 12px;
+  height: 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  z-index: 1;
+}
+
+.standard-layout .footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 193px;
+  padding: 0 12px 12px 12px;
+  z-index: 1;
+}
+
+.club-logos {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.club-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 4px;
+  object-fit: contain;
+  position: relative;
+  z-index: 2;
+  /* Performance optimizations for image rendering */
+  will-change: transform; /* Hint to browser for GPU acceleration if needed */
+  image-rendering: -webkit-optimize-contrast; /* Optimize image rendering on WebKit */
+}
+
+.club-logo.second {
+  position: absolute;
+  left: 24px;
+  z-index: 1;
+}
+
+.play-button {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.HL-Wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.HL-Line {
+  display: inline-flex;
+  height: 30px;
+  padding: 0 4px;
+  font-size: 32px;
+  line-height: 30px;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  white-space: nowrap;
+  font-family: 'GothamCondBold', sans-serif;
+  font-weight: bold;
+}
+
+.HL-Color-1 .HL-Line { color: var(--BULI-White); background: var(--BULI-Red); }
+.HL-Color-2 .HL-Line { color: var(--BULI-Red); background: var(--BULI-White); }
+.HL-Color-3 .HL-Line { color: var(--BULI-White); background: var(--BULI-Green); }
+.HL-Color-4 .HL-Line { color: var(--BULI-Green); background: var(--BULI-White); }
+
+.HL-Color-1 .HL-Line.HL-Highlight { color: var(--BULI-Red); background-color: var(--BULI-White); }
+.HL-Color-2 .HL-Line.HL-Highlight { color: var(--BULI-White); background-color: var(--BULI-Red); }
+.HL-Color-3 .HL-Line.HL-Highlight { color: var(--BULI-Green); background-color: var(--BULI-White); }
+.HL-Color-4 .HL-Line.HL-Highlight { color: var(--BULI-White); background-color: var(--BULI-Green); }
+
+/* ───────────── SPECIAL LAYOUT ───────────── */
+.thumbnail.special-layout {
+  position: relative;
+  width: 193px;
+  height: 344px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.special-layout .background-img.blurred {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(40px);
+  transform: scale(1.4);
+  z-index: 0;
+}
+
+.special-layout .special-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  z-index: 1;
+}
+
+.special-layout .header {
+  height: 50px;
+  padding: 12px 12px 0 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.special-layout .image-frame {
+  flex: 1;
+  padding: 12px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.special-layout .foreground-img {
+  height: 100%;
+  max-height: 164px;
+  width: auto;
+  object-fit: contain;
+}
+
+.special-layout .footer {
+  padding: 0 12px 12px 12px;
+}
