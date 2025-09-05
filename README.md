@@ -1,195 +1,197 @@
-# Teaserfly React - Bundesliga Thumbnail Generator
+# Teaserfly React - Dynamic Template System
 
-A React-based dynamic thumbnail generator for Bundesliga highlights with customizable text lines, team logos, and color schemes.
+A modern React-based template generator for creating dynamic teasers and thumbnails with support for Bundesliga team logos and Bild Play emojis.
 
-## Quick Start
+## 🚀 Features
 
+### Template Families
+- **Bundesliga Templates**: Display team logos with 4 color variants (v1-v4)
+  - BundesligaEnhanced: Standard layout
+  - BundesligaSpecial: Special layout with blurred background
+- **Bild Play Templates**: Display emojis with 7 color variants (variant1-variant7)
+  - BildPlayEnhanced: Emoji-based layout
+
+### Technical Features
+- ⚡ **Modern Stack**: React 18, TypeScript 5, Vite 4
+- 🎨 **Dynamic Theming**: 11 total color variants across template families
+- 🏈 **Asset Management**: 36 Bundesliga team logos + 26 Bild Play emojis
+- 🔄 **Smart URL Routing**: Hash-based parameter system with backward compatibility
+- 📱 **Responsive Design**: 193x344px standard dimensions with flexible layouts
+- 🛡️ **Error Handling**: Automatic fallbacks for missing assets
+- 🎯 **Performance**: React.memo optimization and efficient re-rendering
+
+## 🏁 Quick Start
+
+### Prerequisites
+- Node.js 18+ 
+- npm or yarn
+
+### Installation
 ```bash
+git clone <repository-url>
+cd teaserfly-react
 npm install
 npm run dev
 ```
 
-Visit: `http://localhost:5173/`
+Open [http://localhost:5173](http://localhost:5173) to view the application.
 
-## URL Parameters
+## 📖 URL Parameter System
 
-### Clustered Format (Recommended)
-Use single `c` parameter with format: `text.teams.style.display.image`
-
-**Format:** `c=[line1|line2|line3|line4].[team1,team2].[1-4].[show+highlight].[x,y,zoom]`
-
-**Example:**
+### Bundesliga Templates
 ```
-http://localhost:5173/#/?c=Bayern+München|vs+Borussia+Dortmund|Highlights|Matchday+5.FCB,BVB.1.1234+1.100,50,1.5
-```
+# Standard layout
+http://localhost:5173/#?h=Der+Klassiker&l2=FC+Bayern&l3=vs+BVB&t1=FCB&t2=BVB&s=v1&show=123
 
-### Individual Parameters (Legacy)
-- `h` - First line text
-- `l2`, `l3`, `l4` - Additional lines
-- `t1`, `t2` - Team logos
-- `show` - Lines to display (`12`, `134`, `1234`)
-- `hi` - Highlight line (`1`, `2`, `3`, `4`)
-- `s` - Style variant (`v1`, `v2`, `v3`, `v4`)
-
-## Clustered Parameter Breakdown
-
-1. **Text**: `line1|line2|line3|line4` (pipe-separated, empty parts skipped)
-2. **Teams**: `team1,team2` (comma-separated, use logo filenames or URLs)
-3. **Style**: `1-4` (1=red/white, 2=white/red, 3=green/white, 4=white/green)
-4. **Display**: `show+highlight` (e.g., `123+2` = show lines 1,2,3, highlight line 2)
-5. **Image**: `x,y,zoom` (positioning: x-offset from center, y-offset from center, zoom level)
-
-## Example URLs - All Scenarios
-
-### Text Line Variations
-**Single line:**
-```
-http://localhost:5173/#/?c=Highlights.FCB,BVB.1.1..
+# Special layout with blur
+http://localhost:5173/#?h=Der+Klassiker&l2=FC+Bayern&l3=vs+BVB&t1=FCB&t2=BVB&s=v1&show=123&layout=special
 ```
 
-**Two lines:**
+### Bild Play Templates
 ```
-http://localhost:5173/#/?c=Bayern+München|vs+Borussia+Dortmund.FCB,BVB.1.12..
-```
-
-**Three lines:**
-```
-http://localhost:5173/#/?c=Der+Klassiker|Bayern+München|vs+Borussia+Dortmund.FCB,BVB.1.123..
+http://localhost:5173/#?h=So+lustig&l2=Das+ist&l3=witzig&emj=freude&s=variant1&show=123
 ```
 
-**Four lines:**
+### Parameter Reference
+
+| Parameter | Description | Example Values |
+|-----------|-------------|----------------|
+| `h` | Main headline | `h=Breaking+News` |
+| `l2`, `l3`, `l4` | Additional text lines | `l2=Subtitle&l3=More+text` |
+| `t1`, `t2` | Team codes (Bundesliga) | `t1=FCB&t2=BVB` |
+| `emj` | Emoji key (Bild Play) | `emj=freude` |
+| `s` | Style variant | `s=v1` or `s=variant1` |
+| `show` | Visible lines | `show=123` (shows lines 1,2,3) |
+| `layout` | Layout variant | `layout=special` |
+
+## 🎨 Available Assets
+
+### Bundesliga Team Logos (36 teams)
+**1. Bundesliga**: FCB, BVB, RBL, SGE, SCF, HSV, M05, SVW, B04, BMG, VFB, FCA, STP, TSG, FCH, KOE, FCU, WOB
+
+**2. Bundesliga**: H96, S04, ELV, KSC, DSC, SVD, PRM, EBS, FCK, SGF, SCP, F95, SGD, KSV, FCM, BOC, BSC, FCN
+
+### Bild Play Emojis (26 emotions)
+**Positive**: freude, solustig, ideegutzuwissen, hurraparty, wowsoschoen, lecker
+
+**Love/Cute**: liebe, awwhachja, awwhachjatwo, geruehrt
+
+**Thinking**: gruebeln, gruebelntwo, achso, echtjetzt
+
+**Playful**: zwinkern, zwinkerntwo, verruecktalbern, psstgeheim
+
+**Shy/Awkward**: peinlich, peinlichtwo, unangenehm
+
+**Negative**: oopsoje, ekeligschwindelig, sotraurig, wuetend, wuetendtwo
+
+## 🏗️ Project Structure
+
 ```
-http://localhost:5173/#/?c=Der+Klassiker|Bayern+München|vs+Borussia+Dortmund|Final+Score.FCB,BVB.1.1234..
+src/
+├── components/          # React components
+│   ├── BundesligaEnhanced.tsx    # Standard Bundesliga layout
+│   ├── BundesligaSpecial.tsx     # Special Bundesliga layout  
+│   ├── BildPlayEnhanced.tsx      # Bild Play emoji layout
+│   ├── Logos.tsx                 # Team logo component
+│   └── Emojis.tsx                # Emoji component
+├── hooks/                        # Custom React hooks
+│   ├── useQueryParams.ts         # URL parameter parsing
+│   └── useHighlightLines.tsx     # Text rendering logic
+├── style.css                     # Global styles
+└── App.tsx                       # Main application
+
+public/
+├── bundesliga/          # Team logo assets (SVG)
+├── emojis/bild-play/   # Emoji assets (PNG)
+├── img/                # Background images and icons
+└── fonts/              # Custom fonts (Gotham Condensed Bold)
 ```
 
-### Style Variations
-**Style 1 (Red/White):**
-```
-http://localhost:5173/#/?c=Bayern|vs+BVB.FCB,BVB.1.12..
-```
+## 🛠️ Development
 
-**Style 2 (White/Red):**
-```
-http://localhost:5173/#/?c=Bayern|vs+BVB.FCB,BVB.2.12..
-```
-
-**Style 3 (Green/White):**
-```
-http://localhost:5173/#/?c=Bayern|vs+BVB.FCB,BVB.3.12..
-```
-
-**Style 4 (White/Green):**
-```
-http://localhost:5173/#/?c=Bayern|vs+BVB.FCB,BVB.4.12..
-```
-
-### Highlighting Variations
-**Highlight line 1:**
-```
-http://localhost:5173/#/?c=Bayern|vs+BVB.FCB,BVB.1.12+1..
-```
-
-**Highlight line 2:**
-```
-http://localhost:5173/#/?c=Bayern|vs+BVB.FCB,BVB.1.12+2..
-```
-
-**Show lines 1,3,4 with highlight on 3:**
-```
-http://localhost:5173/#/?c=Der+Klassiker|Match|vs+Result|Final.FCB,BVB.1.134+3..
-```
-
-### Team Logo Variations
-**Bundesliga teams:**
-```
-http://localhost:5173/#/?c=Bayern|vs+Dortmund.FCB,BVB.1.12..
-http://localhost:5173/#/?c=Leverkusen|vs+Leipzig.B04,RBL.1.12..
-http://localhost:5173/#/?c=Frankfurt|vs+Bremen.SGE,SVW.1.12..
-```
-
-**Single team:**
-```
-http://localhost:5173/#/?c=Bayern+News.FCB,.1.1..
-```
-
-**No teams:**
-```
-http://localhost:5173/#/?c=Bundesliga+News.,.1.1..
-```
-
-### Image Positioning
-**Centered (default):**
-```
-http://localhost:5173/#/?c=Match+Day.FCB,.1.1.0,0,1.0
-```
-
-**Zoomed in:**
-```
-http://localhost:5173/#/?c=Close+Up.FCB,.1.1.0,0,1.5
-```
-
-**Zoomed out:**
-```
-http://localhost:5173/#/?c=Wide+View.FCB,.1.1.0,0,0.8
-```
-
-**Shifted left:**
-```
-http://localhost:5173/#/?c=Left+Focus.FCB,.1.1.-30,0,1.2
-```
-
-**Shifted right:**
-```
-http://localhost:5173/#/?c=Right+Focus.FCB,.1.1.40,0,1.2
-```
-
-**Shifted up:**
-```
-http://localhost:5173/#/?c=Top+Focus.FCB,.1.1.0,-20,1.1
-```
-
-**Shifted down:**
-```
-http://localhost:5173/#/?c=Bottom+Focus.FCB,.1.1.0,30,1.1
-```
-
-### Complex Combinations
-**Full featured example:**
-```
-http://localhost:5173/#/?c=Der+Klassiker|Bayern+München|vs+Borussia+Dortmund|Final+Score.FCB,BVB.1.1234+2.25,-10,1.3
-```
-
-**Minimal example:**
-```
-http://localhost:5173/#/?c=News.,.1.1..
-```
-
-**Ultra-short:**
-```
-http://localhost:5173/#/?c=Bayern|vs+BVB||.FCB,BVB.1.12+1..
-```
-
-## Available Team Logos
-
-All logos are in `/public/bull/` folder:
-- `buli-logo_FCB.svg` - Bayern München
-- `buli-logo_BVB.svg` - Borussia Dortmund
-- `buli-logo_B04.svg` - Bayer Leverkusen
-- `buli-logo_RBL.svg` - RB Leipzig
-- And 14 more team logos...
-
-## Technical Details
-
-- **Framework**: React 18 with TypeScript
-- **Build Tool**: Vite
-- **Routing**: HashRouter (static hosting compatible)
-- **Styling**: CSS with custom properties
-- **Performance**: Memoized components and hooks
-
-## Build & Deploy
-
+### Available Scripts
 ```bash
-npm run build
+npm run dev          # Start development server
+npm run build        # Build for production
+npm run preview      # Preview production build
+npm run lint         # Run ESLint
 ```
 
-Output goes to `/dist` folder, ready for static hosting.
+### Adding New Assets
+
+#### New Team Logo
+1. Add SVG file to `public/bundesliga/TEAMCODE.svg`
+2. Use lowercase team code as filename
+3. Logo will be automatically available via URL parameters
+
+#### New Emoji
+1. Add PNG file to `public/emojis/bild-play/emojiname.png`
+2. Use descriptive lowercase name without numbers
+3. Emoji will be automatically available via URL parameters
+
+## 🎯 Template System Architecture
+
+### Component Hierarchy
+```
+App
+├── BundesligaEnhanced (conditional)
+│   ├── Logos (team1, team2)
+│   └── HighlightLines (text rendering)
+├── BundesligaSpecial (conditional)
+│   ├── Logos (team1, team2)
+│   └── HighlightLines (text rendering)
+└── BildPlayEnhanced (conditional)
+    ├── Emojis (emoji selection)
+    └── HighlightLines (text rendering)
+```
+
+### Color System
+- **Bundesliga**: 4 variants (Red/White, White/Red, Green/White, White/Green)
+- **Bild Play**: 7 variants (Orange, Purple, Dark Red, Green, Blue, White, Black)
+- **CSS Classes**: `HL-Color-1` through `HL-Color-4`, `BILD-Color-1` through `BILD-Color-7`
+
+## 📈 Performance Optimizations
+
+- **React.memo**: Prevents unnecessary re-renders
+- **useMemo**: Caches expensive calculations
+- **Efficient Asset Loading**: Automatic fallbacks and error handling
+- **Bundle Optimization**: Tree-shaking and code splitting ready
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📋 Future Roadmap
+
+- [ ] Premier League template family
+- [ ] La Liga template family  
+- [ ] Responsive dimensions (mobile/tablet support)
+- [ ] Template preview gallery
+- [ ] Asset management interface
+- [ ] Real-time template editor
+- [ ] Export functionality (PNG/JPG)
+
+## 🐛 Known Issues
+
+- Asset paths are hardcoded to specific directory structure
+- Limited to 193x344px dimensions
+- No mobile responsive layouts yet
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- Bundesliga for team logo assets
+- Bild Play for emoji assets
+- React team for the excellent framework
+- Vite for the blazing fast development experience
+
+---
+
+**Built with ❤️ for dynamic content creation**
