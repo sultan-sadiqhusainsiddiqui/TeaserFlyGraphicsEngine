@@ -12,7 +12,7 @@ export interface QueryParams {
   lines: string[];
   team1?: string;
   team2?: string;
-  style: 'variant1' | 'variant2' | 'variant3' | 'variant4';
+  style: 'variant1' | 'variant2' | 'variant3' | 'variant4' | 'variant5' | 'variant6' | 'variant7' | 'v1' | 'v2' | 'v3' | 'v4';
   hl1: boolean;
   hl2: boolean;
   hl3: boolean;
