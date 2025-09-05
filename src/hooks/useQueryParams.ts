@@ -1,5 +1,12 @@
 import { useMemo, useState, useEffect } from 'react';
 
+/**
+ * Interface defining all possible URL parameters for the teaserfly templates.
+ * 
+ * Supports two parameter formats:
+ * 1. Individual parameters: h, l2, l3, t1, t2, emj, s, show, etc.
+ * 2. Compact format: c=text.teams.style.display.image
+ */
 export interface QueryParams {
   headline?: string;
   lines: string[];
@@ -11,8 +18,35 @@ export interface QueryParams {
   hl3: boolean;
   hl4: boolean;
   highlight?: number;
+  imageX?: number;
+  imageY?: number;
+  imageZoom?: number;
+  emoji?: string;
 }
 
+/**
+ * Custom React hook for parsing URL parameters for teaserfly templates.
+ * 
+ * Supports both individual and compact parameter formats:
+ * 
+ * **Individual Format:**
+ * - h: Headline text
+ * - l2, l3, l4: Additional text lines  
+ * - t1, t2: Team codes for Bundesliga templates (e.g., FCB, BVB)
+ * - emj: Emoji name for Bild Play templates (e.g., freude, lecker)
+ * - s: Style variant (v1-v4 for Bundesliga, variant1-variant7 for Bild Play)
+ * - show: Which lines to display (e.g., "123" shows lines 1, 2, 3)
+ * 
+ * **Compact Format:**
+ * - c: Combined format as "text.teams.style.display.image"
+ * 
+ * @returns {QueryParams} Parsed parameters object
+ * 
+ * @example
+ * // URL: #?h=Der+Klassiker&t1=FCB&t2=BVB&s=v1&show=123
+ * const params = useQueryParams();
+ * // Returns: { headline: "Der Klassiker", team1: "FCB", team2: "BVB", style: "variant1", hl1: true, hl2: true, hl3: true, ... }
+ */
 export const useQueryParams = (): QueryParams => {
   const [currentHash, setCurrentHash] = useState(() => window.location.hash);
   
@@ -30,6 +64,60 @@ export const useQueryParams = (): QueryParams => {
   return useMemo(() => {
     const queryString = currentHash.includes('?') ? currentHash.split('?')[1] : '';
     const urlSearchParams = new URLSearchParams(queryString);
+    
+    const configParam = urlSearchParams.get('c');
+    
+    if (configParam) {
+      const segments = configParam.split('.');
+      const [textSeg = '', teamsSeg = '', styleSeg = '1', displaySeg = '', imageSeg = ''] = segments;
+      
+      const textParts = textSeg.split('|');
+      const lines: string[] = [];
+      if (textParts[0]) lines.push(textParts[0]);
+      if (textParts[1]) lines.push(textParts[1]);
+      if (textParts[2]) lines.push(textParts[2]);
+      if (textParts[3]) lines.push(textParts[3]);
+      
+      const teamParts = teamsSeg.split(',');
+      const team1 = teamParts[0] || undefined;
+      const team2 = teamParts[1] || undefined;
+      
+      const styleNum = styleSeg || '1';
+      const style = styleNum === '1' ? 'variant1' : styleNum === '2' ? 'variant2' : styleNum === '3' ? 'variant3' : 'variant4';
+      
+      const displayParts = displaySeg.split('+');
+      const showLines = displayParts[0] || '';
+      const highlightLine = displayParts[1];
+      
+      const hl1 = showLines.includes('1');
+      const hl2 = showLines.includes('2');
+      const hl3 = showLines.includes('3');
+      const hl4 = showLines.includes('4');
+      const highlight = highlightLine && ['1', '2', '3', '4'].includes(highlightLine) ? parseInt(highlightLine) : undefined;
+      
+      const imageParts = imageSeg.split(',');
+      const imageX = imageParts[0] ? parseFloat(imageParts[0]) : undefined;
+      const imageY = imageParts[1] ? parseFloat(imageParts[1]) : undefined;
+      const imageZoom = imageParts[2] ? parseFloat(imageParts[2]) : undefined;
+      
+      return {
+        headline: lines[0],
+        lines,
+        team1,
+        team2,
+        style,
+        hl1,
+        hl2,
+        hl3,
+        hl4,
+        highlight,
+        imageX,
+        imageY,
+        imageZoom,
+        emoji: undefined, // Note: emoji not supported in compact format yet
+      };
+    }
+    
     const headline = urlSearchParams.get('h') || undefined;
     const line2 = urlSearchParams.get('l2') || undefined;
     const line3 = urlSearchParams.get('l3') || undefined;
@@ -57,6 +145,8 @@ export const useQueryParams = (): QueryParams => {
     const highlight = highlightParam && ['1', '2', '3', '4'].includes(highlightParam) 
       ? parseInt(highlightParam) 
       : undefined;
+    const emoji = urlSearchParams.get('emj') || undefined;
+    
     return {
       headline,
       lines,
@@ -68,6 +158,10 @@ export const useQueryParams = (): QueryParams => {
       hl3,
       hl4,
       highlight,
+      imageX: undefined,
+      imageY: undefined,
+      imageZoom: undefined,
+      emoji,
     };
   }, [currentHash]);
 };

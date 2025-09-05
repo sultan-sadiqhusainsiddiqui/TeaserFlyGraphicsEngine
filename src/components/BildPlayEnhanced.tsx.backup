@@ -1,0 +1,140 @@
+import React, { useMemo } from 'react';
+import { QueryParams } from '../hooks/useQueryParams';
+import { Emojis } from './Emojis';
+
+/**
+ * Props interface for the BildPlayEnhanced component.
+ */
+interface BildPlayEnhancedProps {
+  /** Parsed URL parameters containing emoji codes, headlines, and styling */
+  params: QueryParams;
+  /** Optional background image URL. Defaults to '/img/background.webp' */
+  backgroundImageUrl?: string;
+}
+
+/**
+ * Bild Play 7-Color System with exact brand colors.
+ * Each variant provides distinct visual identity for different content themes.
+ */
+const BILD_PLAY_COLORS = {
+  variant1: 'BILD-Color-1', // Orange #e6700f
+  variant2: 'BILD-Color-2', // Purple #9362ae
+  variant3: 'BILD-Color-3', // Dark Red #a11209
+  variant4: 'BILD-Color-4', // Green #5b6731
+  variant5: 'BILD-Color-5', // Blue #476bbc
+  variant6: 'BILD-Color-6', // White #ffffff (dark text)
+  variant7: 'BILD-Color-7', // Black #000000
+};
+
+/**
+ * Bild Play-themed template component for displaying emoji-based graphics.
+ * 
+ * Features:
+ * - Emoji display (single emoji from /emojis/bild-play/ directory)
+ * - 7 color variants (variant1-variant7) with distinct brand colors
+ * - Highlight text rendering with customizable line visibility  
+ * - 193x344px standard layout dimensions
+ * 
+ * Color Variants:
+ * - variant1: Orange (#e6700f) - Playful/Fun content
+ * - variant2: Purple (#9362ae) - Creative/Artistic content
+ * - variant3: Dark Red (#a11209) - Bold/Strong content
+ * - variant4: Green (#5b6731) - Natural/Fresh content
+ * - variant5: Blue (#476bbc) - Professional/Trust content
+ * - variant6: White (#ffffff) - Clean/Minimal content (with dark text)
+ * - variant7: Black (#000000) - Premium/Elegant content
+ * 
+ * @param props - Component props
+ * @returns Rendered Bild Play template
+ * 
+ * @example
+ * ```tsx
+ * <BildPlayEnhanced 
+ *   params={{ emoji: "freude", style: "variant1", hl1: true, hl2: true }} 
+ *   backgroundImageUrl="/img/background.webp"
+ * />
+ * ```
+ */
+export const BildPlayEnhanced: React.FC<BildPlayEnhancedProps> = ({ 
+  params,
+  backgroundImageUrl = '/img/background.webp' 
+}) => {
+  const highlights = useMemo(() => ({ 
+    hl1: params.hl1, 
+    hl2: params.hl2, 
+    hl3: params.hl3, 
+    hl4: params.hl4 
+  }), [params.hl1, params.hl2, params.hl3, params.hl4]);
+
+  const colorClass = useMemo(() => {
+    // Map all 7 variants to Bild Play colors
+    switch (params.style) {
+      case 'variant1': return BILD_PLAY_COLORS.variant1; // Orange
+      case 'variant2': return BILD_PLAY_COLORS.variant2; // Purple  
+      case 'variant3': return BILD_PLAY_COLORS.variant3; // Dark Red
+      case 'variant4': return BILD_PLAY_COLORS.variant4; // Green
+      case 'variant5': return BILD_PLAY_COLORS.variant5; // Blue
+      case 'variant6': return BILD_PLAY_COLORS.variant6; // White
+      case 'variant7': return BILD_PLAY_COLORS.variant7; // Black
+      default: return BILD_PLAY_COLORS.variant1; // Default to orange
+    }
+  }, [params.style]);
+
+  const highlightLines = useMemo(() => {
+    const lineElements: JSX.Element[] = [];
+    const hasHighlights = highlights.hl1 || highlights.hl2 || highlights.hl3 || highlights.hl4;
+    if (!hasHighlights) return null;
+    
+    if (highlights.hl1 && params.lines[0]) {
+      lineElements.push(
+        <div key="hl1" className={`HL-Line HL-Line-1${params.highlight === 1 ? ' HL-Highlight' : ''}`}>
+          {params.lines[0]}
+        </div>
+      );
+    }
+    if (highlights.hl2 && params.lines[1]) {
+      lineElements.push(
+        <div key="hl2" className={`HL-Line HL-Line-2${params.highlight === 2 ? ' HL-Highlight' : ''}`}>
+          {params.lines[1]}
+        </div>
+      );
+    }
+    if (highlights.hl3 && params.lines[2]) {
+      lineElements.push(
+        <div key="hl3" className={`HL-Line HL-Line-3${params.highlight === 3 ? ' HL-Highlight' : ''}`}>
+          {params.lines[2]}
+        </div>
+      );
+    }
+    if (highlights.hl4 && params.lines[3]) {
+      lineElements.push(
+        <div key="hl4" className={`HL-Line HL-Line-4${params.highlight === 4 ? ' HL-Highlight' : ''}`}>
+          {params.lines[3]}
+        </div>
+      );
+    }
+
+    return (
+      <div className={`HL-Wrapper ${colorClass}`}>
+        {lineElements}
+      </div>
+    );
+  }, [highlights, params.lines, params.highlight, colorClass]);
+
+  return (
+    <div className="thumbnail standard-layout">
+      <img src={backgroundImageUrl} alt="Background" className="background-img" />
+      
+      <div className="header">
+        <Emojis emojiKey={params.emoji} />
+        <img src="/img/BILD_playbutton.svg" className="play-button" alt="Play" />
+      </div>
+
+      {highlightLines && (
+        <div className="footer">
+          {highlightLines}
+        </div>
+      )}
+    </div>
+  );
+};

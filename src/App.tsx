@@ -1,71 +1,53 @@
-import React, { useMemo } from 'react';
-import { Header } from './components/Header';
-import { Logos } from './components/Logos';
+import React from 'react';
+import { BundesligaEnhanced } from './components/BundesligaEnhanced';
+import { BundesligaSpecial } from './components/BundesligaSpecial';
+import { BildPlayEnhanced } from './components/BildPlayEnhanced';
 import { useQueryParams } from './hooks/useQueryParams';
 import './style.css';
 
+/**
+ * Main application component for the Teaserfly React template system.
+ * 
+ * This application renders three distinct templates side by side:
+ * - Bundesliga Enhanced (left): Standard layout with team logos and 4 color variants (v1-v4)
+ * - Bundesliga Special (middle): Special layout with blurred background and central image
+ * - Bild Play Enhanced (right): Display emojis with 7 color variants (variant1-variant7)
+ * 
+ * URL Parameters:
+ * - Team logos: t1=TEAMCODE&t2=TEAMCODE (e.g., t1=FCB&t2=BVB)
+ * - Emojis: emj=EMOJINAME (e.g., emj=freude)
+ * - Style: s=VARIANT (e.g., s=v1 or s=variant1)
+ * - Headlines: h=HEADLINE&l2=LINE2&l3=LINE3&l4=LINE4
+ * - Display: show=123 (which lines to show)
+ * 
+ * @example
+ * // Bundesliga example:
+ * http://localhost:5173/#?h=Der+Klassiker&l2=FC+Bayern&l3=vs+BVB&t1=FCB&t2=BVB&s=v1&show=123
+ * 
+ * // Bild Play example:
+ * http://localhost:5173/#?h=So+lustig&l2=Das+ist&l3=witzig&emj=freude&s=variant1&show=123
+ */
 const App: React.FC = () => {
-  const { lines, team1, team2, style, hl1, hl2, hl3, hl4, highlight } = useQueryParams();
-  const highlights = useMemo(() => ({ hl1, hl2, hl3, hl4 }), [hl1, hl2, hl3, hl4]);
+  const queryParams = useQueryParams();
+  
+  // Determine which template to render based on URL parameters
+  const showBundesliga = !!(queryParams.team1 || queryParams.team2);
+  const showBildPlay = !!queryParams.emoji;
+  
+  // Default: show both templates when no specific parameters are provided
+  const shouldShowBoth = !showBundesliga && !showBildPlay;
   
   return (
     <div className="layout-wrapper">
-      
-      <div className="thumbnail standard-layout">
-        <img src="/img/background.webp" alt="Background" className="background-img" />
-        
-        <Header
-          lines={lines}
-          team1Url={team1}
-          team2Url={team2}
-          styleVariant={style}
-          highlights={highlights}
-          highlightLine={highlight}
-        />
-      </div>
-      
-      <div className="thumbnail special-layout">
-        <img src="/img/background.webp" alt="Background" className="background-img blurred" />
-        
-        <div className="special-inner">
-          <div className="header">
-            <Logos team1Url={team1} team2Url={team2} />
-            <img src="/img/BILD_playbutton.svg" className="play-button" alt="Play" />
-          </div>
-          
-          <div className="image-frame">
-            <img src="/img/background.webp" alt="Image" className="foreground-img" />
-          </div>
-          
-          {(hl1 || hl2 || hl3 || hl4) && (
-            <div className="footer">
-              <div className={`HL-Wrapper ${style === 'variant1' ? 'HL-Color-1' : style === 'variant2' ? 'HL-Color-2' : style === 'variant3' ? 'HL-Color-3' : 'HL-Color-4'}`}>
-                {hl1 && lines[0] && (
-                  <div className={`HL-Line HL-Line-1${highlight === 1 ? ' HL-Highlight' : ''}`}>
-                    {lines[0]}
-                  </div>
-                )}
-                {hl2 && lines[1] && (
-                  <div className={`HL-Line HL-Line-2${highlight === 2 ? ' HL-Highlight' : ''}`}>
-                    {lines[1]}
-                  </div>
-                )}
-                {hl3 && lines[2] && (
-                  <div className={`HL-Line HL-Line-3${highlight === 3 ? ' HL-Highlight' : ''}`}>
-                    {lines[2]}
-                  </div>
-                )}
-                {hl4 && lines[3] && (
-                  <div className={`HL-Line HL-Line-4${highlight === 4 ? ' HL-Highlight' : ''}`}>
-                    {lines[3]}
-                  </div>
-                )}
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
-      
+      {(shouldShowBoth || showBundesliga) && (
+        <BundesligaEnhanced params={queryParams} backgroundImageUrl="/img/background.webp" />
+      )}
+      {(shouldShowBoth || showBundesliga) && (
+        <BundesligaSpecial params={queryParams} backgroundImageUrl="/img/background.webp" foregroundImageUrl="/img/background.webp" />
+      )}
+      {(shouldShowBoth || showBildPlay) && (
+        <BildPlayEnhanced params={queryParams} backgroundImageUrl="/img/background.webp" />
+      )}
     </div>
   );
 };

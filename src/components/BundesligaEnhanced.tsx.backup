@@ -1,0 +1,119 @@
+import React, { useMemo } from 'react';
+import { QueryParams } from '../hooks/useQueryParams';
+import { Logos } from './Logos';
+
+/**
+ * Props interface for the BundesligaEnhanced component.
+ */
+interface BundesligaEnhancedProps {
+  /** Parsed URL parameters containing team codes, headlines, and styling */
+  params: QueryParams;
+  /** Optional background image URL. Defaults to '/img/background.webp' */
+  backgroundImageUrl?: string;
+}
+
+/**
+ * Bundesliga-themed template component for displaying football team graphics.
+ * 
+ * Features:
+ * - Team logo display (up to 2 teams from /bundesliga/ directory)
+ * - 4 color variants (v1-v4) with Bundesliga brand colors
+ * - Highlight text rendering with customizable line visibility
+ * - 193x344px standard layout dimensions
+ * 
+ * Color Variants:
+ * - v1: White text on red background
+ * - v2: Red text on white background  
+ * - v3: White text on green background
+ * - v4: Green text on white background
+ * 
+ * @param props - Component props
+ * @returns Rendered Bundesliga template
+ * 
+ * @example
+ * ```tsx
+ * <BundesligaEnhanced 
+ *   params={{ team1: "FCB", team2: "BVB", style: "variant1", hl1: true, hl2: true }} 
+ *   backgroundImageUrl="/img/field.jpg"
+ * />
+ * ```
+ */
+export const BundesligaEnhanced: React.FC<BundesligaEnhancedProps> = ({ 
+  params,
+  backgroundImageUrl = '/img/background.webp' 
+}) => {
+  const highlights = useMemo(() => ({ 
+    hl1: params.hl1, 
+    hl2: params.hl2, 
+    hl3: params.hl3, 
+    hl4: params.hl4 
+  }), [params.hl1, params.hl2, params.hl3, params.hl4]);
+
+  const colorClass = useMemo(() => {
+    switch (params.style) {
+      case 'variant1': return 'HL-Color-1';
+      case 'variant2': return 'HL-Color-2';
+      case 'variant3': return 'HL-Color-3';
+      case 'variant4': return 'HL-Color-4';
+      default: return 'HL-Color-1';
+    }
+  }, [params.style]);
+
+  const highlightLines = useMemo(() => {
+    const lineElements: JSX.Element[] = [];
+    const hasHighlights = highlights.hl1 || highlights.hl2 || highlights.hl3 || highlights.hl4;
+    if (!hasHighlights) return null;
+    
+    if (highlights.hl1 && params.lines[0]) {
+      lineElements.push(
+        <div key="hl1" className={`HL-Line HL-Line-1${params.highlight === 1 ? ' HL-Highlight' : ''}`}>
+          {params.lines[0]}
+        </div>
+      );
+    }
+    if (highlights.hl2 && params.lines[1]) {
+      lineElements.push(
+        <div key="hl2" className={`HL-Line HL-Line-2${params.highlight === 2 ? ' HL-Highlight' : ''}`}>
+          {params.lines[1]}
+        </div>
+      );
+    }
+    if (highlights.hl3 && params.lines[2]) {
+      lineElements.push(
+        <div key="hl3" className={`HL-Line HL-Line-3${params.highlight === 3 ? ' HL-Highlight' : ''}`}>
+          {params.lines[2]}
+        </div>
+      );
+    }
+    if (highlights.hl4 && params.lines[3]) {
+      lineElements.push(
+        <div key="hl4" className={`HL-Line HL-Line-4${params.highlight === 4 ? ' HL-Highlight' : ''}`}>
+          {params.lines[3]}
+        </div>
+      );
+    }
+
+    return (
+      <div className={`HL-Wrapper ${colorClass}`}>
+        {lineElements}
+      </div>
+    );
+  }, [highlights, params.lines, params.highlight, colorClass]);
+
+  return (
+    <div className="thumbnail standard-layout">
+      <img src={backgroundImageUrl} alt="Background" className="background-img" />
+      
+      <div className="header">
+        <Logos team1Url={params.team1} team2Url={params.team2} />
+        <img src="/img/BILD_playbutton.svg" className="play-button" alt="Play" />
+      </div>
+
+      {highlightLines && (
+        <div className="footer">
+          {highlightLines}
+        </div>
+      )}
+    </div>
+  );
+};
