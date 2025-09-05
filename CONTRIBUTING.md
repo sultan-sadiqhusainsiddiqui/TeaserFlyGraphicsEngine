@@ -4,6 +4,8 @@ Thank you for your interest in contributing to Teaserfly React! This document pr
 
 ## 🚀 Getting Started
 
+> 🚨 **CRITICAL**: Before contributing, read [SYSTEM_CONFIG.md](SYSTEM_CONFIG.md) for essential system architecture, naming conventions, and compatibility requirements that ensure future-proofing.
+
 ### Prerequisites
 - Node.js 18+ 
 - npm or yarn

@@ -87,25 +87,33 @@ http://localhost:5173/#?h=So+lustig&l2=Das+ist&l3=witzig&emj=freude&s=variant1&s
 ## 🏗️ Project Structure
 
 ```
-src/
-├── components/          # React components
-│   ├── BundesligaEnhanced.tsx    # Standard Bundesliga layout
-│   ├── BundesligaSpecial.tsx     # Special Bundesliga layout  
-│   ├── BildPlayEnhanced.tsx      # Bild Play emoji layout
-│   ├── Logos.tsx                 # Team logo component
-│   └── Emojis.tsx                # Emoji component
-├── hooks/                        # Custom React hooks
-│   ├── useQueryParams.ts         # URL parameter parsing
-│   └── useHighlightLines.tsx     # Text rendering logic
-├── style.css                     # Global styles
-└── App.tsx                       # Main application
-
-public/
-├── bundesliga/          # Team logo assets (SVG)
-├── emojis/bild-play/   # Emoji assets (PNG)
-├── img/                # Background images and icons
-└── fonts/              # Custom fonts (Gotham Condensed Bold)
+teaserfly-react/
+├── .github/                      # GitHub automation & templates
+│   ├── workflows/               # CI/CD pipeline definitions  
+│   └── ISSUE_TEMPLATE/          # Bug reports, feature requests
+├── src/                         # Application source code
+│   ├── components/              # React template components
+│   │   ├── BundesligaEnhanced.tsx    # Standard Bundesliga layout
+│   │   ├── BundesligaSpecial.tsx     # Special Bundesliga layout  
+│   │   ├── BildPlayEnhanced.tsx      # Bild Play emoji layout
+│   │   ├── Logos.tsx                 # Team logo component
+│   │   └── Emojis.tsx                # Emoji component
+│   ├── hooks/                   # Custom React hooks
+│   │   ├── useQueryParams.ts         # URL parameter parsing
+│   │   └── useHighlightLines.tsx     # Text rendering logic
+│   ├── style.css                # Global styles & color definitions
+│   └── App.tsx                  # Main application router
+├── public/                      # Static assets (⚠️ CRITICAL STRUCTURE)
+│   ├── bundesliga/              # Team logo assets (SVG only)
+│   ├── emojis/bild-play/       # Emoji assets (PNG only)
+│   ├── img/                    # Background images and icons
+│   └── fonts/                  # Custom fonts (Gotham Condensed Bold)
+├── SYSTEM_CONFIG.md             # 🚨 CRITICAL: System configuration docs
+├── CONTRIBUTING.md              # Development guidelines
+└── dist/                       # Production build (auto-generated)
 ```
+
+> ⚠️ **IMPORTANT**: See [SYSTEM_CONFIG.md](SYSTEM_CONFIG.md) for critical system architecture, naming conventions, and configuration details that ensure future compatibility.
 
 ## 🛠️ Development
 
@@ -174,6 +182,8 @@ App
 - [ ] Asset management interface
 - [ ] Real-time template editor
 - [ ] Export functionality (PNG/JPG)
+
+> 📖 **For Developers**: Before implementing new features, consult [SYSTEM_CONFIG.md](SYSTEM_CONFIG.md) for architecture standards, naming conventions, and compatibility requirements.
 
 ## 🐛 Known Issues
 
