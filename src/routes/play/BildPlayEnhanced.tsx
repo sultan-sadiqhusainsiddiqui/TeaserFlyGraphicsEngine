@@ -1,7 +1,7 @@
-import React, { useMemo } from 'react';
-import { QueryParams } from '../hooks/useQueryParams';
-import { useHighlightLines } from '../hooks/useHighlightLines';
-import { Emojis } from './Emojis';
+import React, { useMemo } from "react";
+import { QueryParams } from "../../hooks/useQueryParams";
+import { useHighlightLines } from "../../hooks/useHighlightLines";
+import { Emojis } from "./Emojis";
 
 /**
  * Props interface for the BildPlayEnhanced component.
@@ -18,24 +18,24 @@ interface BildPlayEnhancedProps {
  * Each variant provides distinct visual identity for different content themes.
  */
 const BILD_PLAY_COLORS = {
-  variant1: 'BILD-Color-1', // Orange #e6700f
-  variant2: 'BILD-Color-2', // Purple #9362ae
-  variant3: 'BILD-Color-3', // Dark Red #a11209
-  variant4: 'BILD-Color-4', // Green #5b6731
-  variant5: 'BILD-Color-5', // Blue #476bbc
-  variant6: 'BILD-Color-6', // White #ffffff (dark text)
-  variant7: 'BILD-Color-7', // Black #000000
+  variant1: "BILD-Color-1", // Orange #e6700f
+  variant2: "BILD-Color-2", // Purple #9362ae
+  variant3: "BILD-Color-3", // Dark Red #a11209
+  variant4: "BILD-Color-4", // Green #5b6731
+  variant5: "BILD-Color-5", // Blue #476bbc
+  variant6: "BILD-Color-6", // White #ffffff (dark text)
+  variant7: "BILD-Color-7", // Black #000000
 };
 
 /**
  * Bild Play-themed template component for displaying emoji-based graphics.
- * 
+ *
  * Features:
  * - Emoji display (single emoji from /emojis/bild-play/ directory)
  * - 7 color variants (variant1-variant7) with distinct brand colors
- * - Highlight text rendering with customizable line visibility  
+ * - Highlight text rendering with customizable line visibility
  * - 193x344px standard layout dimensions
- * 
+ *
  * Color Variants:
  * - variant1: Orange (#e6700f) - Playful/Fun content
  * - variant2: Purple (#9362ae) - Creative/Artistic content
@@ -44,33 +44,41 @@ const BILD_PLAY_COLORS = {
  * - variant5: Blue (#476bbc) - Professional/Trust content
  * - variant6: White (#ffffff) - Clean/Minimal content (with dark text)
  * - variant7: Black (#000000) - Premium/Elegant content
- * 
+ *
  * @param props - Component props
  * @returns Rendered Bild Play template
- * 
+ *
  * @example
  * ```tsx
- * <BildPlayEnhanced 
- *   params={{ emoji: "freude", style: "variant1", hl1: true, hl2: true }} 
+ * <BildPlayEnhanced
+ *   params={{ emoji: "freude", style: "variant1", hl1: true, hl2: true }}
  *   backgroundImageUrl="/img/background.webp"
  * />
  * ```
  */
-export const BildPlayEnhanced: React.FC<BildPlayEnhancedProps> = ({ 
+export const BildPlayEnhanced: React.FC<BildPlayEnhancedProps> = ({
   params,
-  backgroundImageUrl = '/img/background.webp' 
+  backgroundImageUrl = "/img/background.webp",
 }) => {
   const colorClass = useMemo(() => {
     // Map all 7 variants to Bild Play colors
     switch (params.style) {
-      case 'variant1': return BILD_PLAY_COLORS.variant1; // Orange
-      case 'variant2': return BILD_PLAY_COLORS.variant2; // Purple  
-      case 'variant3': return BILD_PLAY_COLORS.variant3; // Dark Red
-      case 'variant4': return BILD_PLAY_COLORS.variant4; // Green
-      case 'variant5': return BILD_PLAY_COLORS.variant5; // Blue
-      case 'variant6': return BILD_PLAY_COLORS.variant6; // White
-      case 'variant7': return BILD_PLAY_COLORS.variant7; // Black
-      default: return BILD_PLAY_COLORS.variant1; // Default to orange
+      case "variant1":
+        return BILD_PLAY_COLORS.variant1; // Orange
+      case "variant2":
+        return BILD_PLAY_COLORS.variant2; // Purple
+      case "variant3":
+        return BILD_PLAY_COLORS.variant3; // Dark Red
+      case "variant4":
+        return BILD_PLAY_COLORS.variant4; // Green
+      case "variant5":
+        return BILD_PLAY_COLORS.variant5; // Blue
+      case "variant6":
+        return BILD_PLAY_COLORS.variant6; // White
+      case "variant7":
+        return BILD_PLAY_COLORS.variant7; // Black
+      default:
+        return BILD_PLAY_COLORS.variant1; // Default to orange
     }
   }, [params.style]);
 
@@ -78,18 +86,22 @@ export const BildPlayEnhanced: React.FC<BildPlayEnhancedProps> = ({
 
   return (
     <div className="thumbnail standard-layout">
-      <img src={backgroundImageUrl} alt="Background" className="background-img" />
-      
+      <img
+        src={backgroundImageUrl}
+        alt="Background"
+        className="background-img"
+      />
+
       <div className="header">
         <Emojis emojiKey={params.emoji} />
-        <img src="/img/BILD_playbutton.svg" className="play-button" alt="Play" />
+        <img
+          src="/img/BILD_playbutton.svg"
+          className="play-button"
+          alt="Play"
+        />
       </div>
 
-      {highlightLines && (
-        <div className="footer">
-          {highlightLines}
-        </div>
-      )}
+      {highlightLines && <div className="footer">{highlightLines}</div>}
     </div>
   );
 };
