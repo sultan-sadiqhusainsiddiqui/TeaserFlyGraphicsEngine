@@ -44,7 +44,7 @@ export const BundesligaEnhanced: React.FC<BundesligaEnhancedProps> = ({
   backgroundImageUrl = "/img/background.webp",
 }) => {
   const colorClass = useMemo(() => {
-    switch (params.style) {
+    switch (params.stl) {
       case "variant1":
         return "HL-Color-1";
       case "variant2":
@@ -56,7 +56,7 @@ export const BundesligaEnhanced: React.FC<BundesligaEnhancedProps> = ({
       default:
         return "HL-Color-1";
     }
-  }, [params.style]);
+  }, [params.stl]);
 
   const highlightLines = useHighlightLines(params, { colorClass });
 
@@ -69,7 +69,7 @@ export const BundesligaEnhanced: React.FC<BundesligaEnhancedProps> = ({
       />
 
       <div className="header">
-        <Logos team1Url={params.team1} team2Url={params.team2} />
+        <Logos team1Url={params.tlo} team2Url={params.tlt} />
         <img
           src="/img/BILD_playbutton.svg"
           className="play-button"

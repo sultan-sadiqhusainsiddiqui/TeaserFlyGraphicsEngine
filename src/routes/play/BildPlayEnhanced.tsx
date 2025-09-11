@@ -62,7 +62,7 @@ export const BildPlayEnhanced: React.FC<BildPlayEnhancedProps> = ({
 }) => {
   const colorClass = useMemo(() => {
     // Map all 7 variants to Bild Play colors
-    switch (params.style) {
+    switch (params.stl) {
       case "variant1":
         return BILD_PLAY_COLORS.variant1; // Orange
       case "variant2":
@@ -80,28 +80,154 @@ export const BildPlayEnhanced: React.FC<BildPlayEnhancedProps> = ({
       default:
         return BILD_PLAY_COLORS.variant1; // Default to orange
     }
-  }, [params.style]);
+  }, [params.stl]);
 
   const highlightLines = useHighlightLines(params, { colorClass });
 
-  return (
-    <div className="thumbnail standard-layout">
+  // return (
+  //   <div className="thumbnail standard-layout">
+  //     <img
+  //       src={backgroundImageUrl}
+  //       alt="Background"
+  //       className="background-img"
+  //     />
+
+  //     <div className="header">
+  //       <Emojis emojiKey={params.emj
+  //       } />
+  //       <img
+  //         src="/img/BILD_playbutton.svg"
+  //         className="play-button"
+  //         alt="Play"
+  //       />
+  //     </div>
+  //     {params.hl &&
+
+  //     <div>
+  //       { params.hl}
+        
+        
+  //     </div>
+  //     }
+
+
+  //   </div>
+  // );
+return (
+  <div
+    style={{
+      height: 'calc(100dvh - 30px)', // ✅ Avoid scroll by subtracting a bit
+      width: '100vw',
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
+      overflow: 'hidden',
+      margin: 0,
+      padding: 0,
+      boxSizing: 'border-box',
+      backgroundColor: '#f0f0f0',
+    }}
+  >
+    <div
+      style={{
+        position: "relative",
+        height: "100%",
+        aspectRatio: "193 / 344",
+        overflow: "hidden",
+        fontFamily: "'GothamCondBold', sans-serif",
+
+      }}
+    >
+      {/* Background Image */}
       <img
         src={backgroundImageUrl}
         alt="Background"
-        className="background-img"
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          zIndex: 0,
+        }}
       />
 
-      <div className="header">
-        <Emojis emojiKey={params.emoji} />
+      {/* Header Row: Emoji + Play Button */}
+      <div
+        style={{
+          position: "absolute",
+          top: "3vh",
+          left: 0,
+          right: 0,
+          padding: "0 4vh",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          zIndex: 2,
+        }}
+      >
+        <Emojis emojiKey={params.emj} />
         <img
           src="/img/BILD_playbutton.svg"
-          className="play-button"
           alt="Play"
+          style={{
+            width: "6vh",
+            height: "6vh",
+          }}
         />
       </div>
 
-      {highlightLines && <div className="footer">{highlightLines}</div>}
+      {/* Headline Wrapper */}
+      {params.hl && (
+        <div
+          style={{
+            position: "absolute",
+            bottom: "1vh",
+            left: "1vh",
+            zIndex: 2,
+            display: "flex",
+            flexDirection: "column",
+            gap: "0.5vh",
+            maxWidth: "100%",
+
+          }}
+        >
+          {params.hl.split("\n").map((line, index) => (
+            <div
+              key={index}
+              style={{
+                display: "inline-flex",
+                padding: "0 0.6vh",
+                fontSize: "4.5vh",
+                lineHeight: "4.8vh",
+                alignItems: "center",
+                width: "fit-content",
+                maxWidth: "100%",
+                whiteSpace: "nowrap",
+                fontFamily: "'GothamCondBold', sans-serif",
+                fontWeight: "bold",
+                backgroundColor: params.hlb || "transparent",
+                color: params.stl === "variant6" ? "#000" : "#fff",
+              }}
+            >
+              {line}
+            </div>
+          ))}
+        </div>
+      )}
     </div>
-  );
+  </div>
+);
+
+
+
+
+
+
+
+
+
+
+  
 };

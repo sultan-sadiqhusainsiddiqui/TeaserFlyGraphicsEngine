@@ -46,16 +46,11 @@ export const Emojis: React.FC<EmojisProps> = React.memo(({ emojiKey }) => {
   
   const getEmojiSource = (emoji?: string): string => {
     if (!emoji) {
-      // Return white circle as default placeholder
       return "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='38'%3E%3Ccircle cx='19' cy='19' r='17' fill='white' stroke='%23ddd' stroke-width='2'/%3E%3C/svg%3E";
     }
-    
-    // If it's already a full URL, use as-is
     if (emoji.startsWith('http://') || emoji.startsWith('https://')) {
       return emoji;
     }
-    
-    // Build path to our emoji assets
     return `/emojis/bild-play/${emoji}.png`;
   };
 
@@ -63,21 +58,21 @@ export const Emojis: React.FC<EmojisProps> = React.memo(({ emojiKey }) => {
     const target = e.target as HTMLImageElement;
     if (!emojiHasErrored) {
       setEmojiHasErrored(true);
-      // Fallback to white circle if emoji fails to load
       target.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='38'%3E%3Ccircle cx='19' cy='19' r='17' fill='white' stroke='%23ddd' stroke-width='2'/%3E%3C/svg%3E";
     }
   }, [emojiHasErrored]);
-  
+
   return (
-    <div className="bild-emojis">
-      <img 
-        src={getEmojiSource(emojiKey)} 
-        className="bild-emoji" 
-        alt="Bild Play Emoji" 
-        onError={handleEmojiError}
-      />
-    </div>
+    <img
+      src={getEmojiSource(emojiKey)}
+      alt="Bild Play Emoji"
+      onError={handleEmojiError}
+      style={{
+        width: '6vh',
+        height: '6vh',
+        borderRadius: '4px',
+        objectFit: 'contain',
+      }}
+    />
   );
 });
-
-Emojis.displayName = 'Emojis';
