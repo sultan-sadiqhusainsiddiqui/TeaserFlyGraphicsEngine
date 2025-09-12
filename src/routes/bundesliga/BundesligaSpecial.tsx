@@ -56,7 +56,7 @@ const BundesligaSpecial: React.FC = () => {
         }}
       >
         <img
-          src={"/img/background.webp"}
+          src={params.iu}
           alt="Main"
           style={{
             height: "85%",

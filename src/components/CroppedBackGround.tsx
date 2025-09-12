@@ -34,8 +34,12 @@ export const CroppedBackground: React.FC<{
         zoom={zoom}
         rotation={rotation}
         onCropChange={setCrop}
-        onZoomChange={() => {}}
-        onRotationChange={() => {}}
+        onZoomChange={() => {
+          setZoom;
+        }}
+        onRotationChange={() => {
+          setRotation;
+        }}
         showGrid={false}
         style={{
           containerStyle: {
