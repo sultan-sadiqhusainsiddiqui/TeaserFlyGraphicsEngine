@@ -12,6 +12,10 @@ const BundesligaSpecial: React.FC = () => {
     4: { headline: "#DD0000", background: "#FFFFFF" },
   };
 
+  const ix = params.ix || 0;
+  const iy = params.iy || 0;
+  const iz = params.iz || 1;
+  const ir = params.ir || 0;
   return (
     <div
       style={{
@@ -24,41 +28,45 @@ const BundesligaSpecial: React.FC = () => {
       }}
     >
       {/* Background with cropping & blur */}
-      <div style={{ filter: "blur(45px) brightness(0.9)", transform: "scale(1.4)", border:"4px solid black" }}>
-<CroppedBackground
-  style={{
-    filter: "blur(3vh) brightness(0.8)", // scales with viewport height
-    transform: "scale(1.4)",
-  }}
-/>
-
+      <div
+        style={{
+          filter: "blur(45px) brightness(0.9)",
+          transform: "scale(1.4)",
+          border: "4px solid black",
+        }}
+      >
+        <CroppedBackground
+          style={{
+            filter: "blur(3vh) brightness(0.8)",
+            transform: "scale(1.4)",
+          }}
+        />
       </div>
 
       {/* Foreground centered image */}
 
-        <div
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          zIndex: 1,
+        }}
+      >
+        <img
+          src={"/img/background.webp"}
+          alt="Main"
           style={{
-            position: "absolute",
-            inset: 0,
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            zIndex: 1,
+            height: "85%",
+            width: "90%",
+            objectFit: "contain",
+            borderRadius: "1vh",
+            transform: `translate(${ix}px, ${iy}px) scale(${iz}) rotate(${ir}deg)`,
           }}
-        >
-          <img
-            src={"/img/background.webp"}
-            alt="Main"
-            style={{
-              maxHeight: "85%",
-              maxWidth: "90%",
-              objectFit: "contain",
-              borderRadius: "1vh",
-
-            }}
-          />
-        </div>
-
+        />
+      </div>
 
       {/* Logos Row */}
       <div

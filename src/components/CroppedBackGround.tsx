@@ -20,14 +20,20 @@ export const CroppedBackground: React.FC<{
   }, [ix, iy, iz, ir]);
 
   return (
-    <div className={className} style={{ position: "absolute", inset: 0, zIndex: 0 }}>
+    <div
+      className={className}
+      style={{
+        position: "absolute",
+        inset: 0,
+        zIndex: 0,
+      }}
+    >
       <Cropper
         image={iu || "/img/background.webp"}
         crop={crop}
         zoom={zoom}
         rotation={rotation}
-        aspect={193 / 344}
-        onCropChange={() => {}}
+        onCropChange={setCrop}
         onZoomChange={() => {}}
         onRotationChange={() => {}}
         showGrid={false}
@@ -35,7 +41,7 @@ export const CroppedBackground: React.FC<{
           containerStyle: {
             position: "absolute",
             inset: 0,
-            ...style, // 👈 apply blur/brightness/scale here
+            ...style,
           },
           cropAreaStyle: { visibility: editable ? "visible" : "hidden" },
         }}

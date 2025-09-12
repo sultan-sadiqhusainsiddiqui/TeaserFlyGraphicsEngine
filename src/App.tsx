@@ -10,35 +10,49 @@ import "./style.css";
 import { Route, Routes } from "react-router-dom";
 
 const App: React.FC = () => {
-
   return (
     <Routes>
       <Route
-        path="/bundesliga" element={
+        path="/bundesliga"
+        element={
           <div className="layout-wrapper">
             <BundesligaEnhanced />
             <BundesligaSpecial />
-          </div>} />
+          </div>
+        }
+      />
       <Route
-        path="/play" element={
+        path="/play"
+        element={
           <div className="layout-wrapper">
             <BildPlayEnhanced />
-          </div>} />
+          </div>
+        }
+      />
       <Route
-        path="/a" element={
+        path="/a"
+        element={
           <div className="layout-wrapper">
             <A />
-          </div>} />
+          </div>
+        }
+      />
       <Route
-        path="/aaa" element={
+        path="/aaa"
+        element={
           <div className="layout-wrapper">
             <Aaa />
-          </div>} />
+          </div>
+        }
+      />
       <Route
-        path="/quad" element={
+        path="/quad"
+        element={
           <div className="layout-wrapper">
             <Quad />
-          </div>} />
+          </div>
+        }
+      />
     </Routes>
   );
 };
